@@ -119,10 +119,6 @@ export const profileFacts: Fact[] = [
   { label: 'role', value: '福州大学计科本科学生', icon: 'id-card' },
   { label: 'focus', value: '移动安全', icon: 'shield' },
   { label: 'base', value: '福建 · 福州', icon: 'map-marker' },
-];
-
-export const idFacts: Fact[] = [
-  { label: 'base', value: '福建 · 福州', icon: 'map-marker' },
   { label: 'school', value: '福州大学', icon: 'graduation-cap' },
   { label: 'major', value: '计算机科学与技术', icon: 'book' },
   { label: 'team', value: 'FZU ROIS', icon: 'users' },

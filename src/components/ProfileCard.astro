@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Logo from '../components/Logo.astro';
+import { profileFacts, site } from '../data/site';
+
+interface Props {
+  box?: 'square' | 'double';
+  meta?: string;
+}
+
+const { box = 'square', meta = '~/rt265' } = Astro.props;
+const profileAvatar = site.profileAvatar;
+---
+
+<article
+  class="tui-panel profile-panel"
+  box-={box}
+  shear-="top"
+  aria-labelledby="profile-title"
+>
+  <div class="panel-bar">
+    <span is-="badge" variant-="background1" cap-="square" class="panel-tab">
+      <span class="nf nf-file-code" aria-hidden="true" />
+      profile.json
+    </span>
+    <span
+      is-="badge"
+      variant-="background1"
+      class="panel-meta"
+      aria-hidden="true"
+    >
+      {meta}
+    </span>
+  </div>
+  <div class="profile-top">
+    <div class="profile-avatar">
+      {typeof profileAvatar === 'string' ? (
+        <Image
+          class="profile-image"
+          src={profileAvatar}
+          alt={`${site.name} 的头像`}
+          width={68}
+          height={68}
+          loading="eager"
+        />
+      ) : profileAvatar ? (
+        <Image
+          class="profile-image"
+          src={profileAvatar}
+          alt={`${site.name} 的头像`}
+          width={68}
+          height={68}
+          loading="eager"
+        />
+      ) : (
+        <Logo class="profile-logo" />
+      )}
+    </div>
+    <div>
+      <h2 id="profile-title" class="profile-name">
+        {site.name}
+      </h2>
+      <p class="profile-handle">@{site.handle}</p>
+    </div>
+  </div>
+  <div is-="separator" variant-="background2"></div>
+  <dl class="profile-facts">
+    {profileFacts.map((fact) => (
+      <div class="fact-row">
+        <dt>
+          <span class={`nf nf-${fact.icon}`} aria-hidden="true" />
+          {fact.label}
+        </dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+</article>

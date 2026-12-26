@@ -1,11 +1,9 @@
 ---
 import { readFileSync } from 'node:fs';
-import { Image } from 'astro:assets';
-import Logo from '../components/Logo.astro';
+import ProfileCard from '../components/ProfileCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contacts, idFacts, skills, site } from '../data/site';
+import { contacts, skills } from '../data/site';
 
-const profileAvatar = site.profileAvatar;
 const pgpKeyFile = 'public_key_58A879.asc';
 const pgpKey = readFileSync(
   `${process.cwd()}/public/${pgpKeyFile}`,
@@ -214,76 +212,7 @@ const pgpKey = readFileSync(
     </div>
 
     <aside class="about-side" aria-label="个人资料与联系方式">
-      <article
-        class="tui-panel"
-        box-="double"
-        shear-="top"
-        aria-labelledby="id-card-title"
-      >
-        <div class="panel-bar">
-          <span
-            is-="badge"
-            variant-="background1"
-            cap-="square"
-            class="panel-tab"
-          >
-            <span class="nf nf-id-card" aria-hidden="true" />
-            id.card
-          </span>
-          <span
-            is-="badge"
-            variant-="background1"
-            class="panel-meta"
-            aria-hidden="true"
-          >
-            rt265
-          </span>
-        </div>
-        <div class="panel-body">
-          <div class="id-head">
-            <div class="id-avatar">
-              {typeof profileAvatar === 'string' ? (
-                <Image
-                  class="id-image"
-                  src={profileAvatar}
-                  alt={`${site.name} 的头像`}
-                  width={54}
-                  height={54}
-                  loading="eager"
-                />
-              ) : profileAvatar ? (
-                <Image
-                  class="id-image"
-                  src={profileAvatar}
-                  alt={`${site.name} 的头像`}
-                  width={54}
-                  height={54}
-                  loading="eager"
-                />
-              ) : (
-                <Logo class="id-logo" />
-              )}
-            </div>
-            <div>
-              <h2 id="id-card-title" class="id-name">
-                Watermelonabc
-              </h2>
-              <p class="id-handle">@rt265</p>
-            </div>
-          </div>
-          <dl class="facts-list">
-            {idFacts.map((fact) => (
-              <div class="facts-row">
-                <dt>
-                  <span class={`nf nf-${fact.icon}`} aria-hidden="true" />
-                  {fact.label}
-                </dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </article>
+      <ProfileCard box="double" meta="rt265" />
 
       <article
         class="tui-panel"

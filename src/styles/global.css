@@ -606,14 +606,11 @@ main:focus {
 
 /* Home: hero */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.25rem);
   padding-block: clamp(3rem, 7vw, 5.25rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .hero-copy {
+  max-width: 44rem;
   min-width: 0;
 }
 
@@ -685,14 +682,6 @@ main:focus {
   color: var(--overlay1);
 }
 
-.hero-card {
-  min-width: 0;
-}
-
-.hero-card .tui-panel {
-  padding-bottom: 1.4rem;
-}
-
 .profile-top {
   display: flex;
   align-items: center;
@@ -724,6 +713,7 @@ main:focus {
 }
 
 .profile-name {
+  margin: 0;
   color: var(--text);
   font-size: 1.15rem;
   font-weight: 700;
@@ -776,14 +766,14 @@ main:focus {
   line-height: 1.55;
 }
 
-.profile-quote {
+.hero-quote {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6ch;
-  padding-top: 0.15rem;
+  margin-top: 1.35rem;
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.06rem);
   line-height: 1.5;
 }
 
@@ -792,13 +782,22 @@ main:focus {
   font-weight: 700;
 }
 
+.typed-output {
+  display: inline-flex;
+  align-items: center;
+}
+
+.typed-text {
+  white-space: pre;
+}
+
 .cursor {
   display: inline-block;
+  flex: 0 0 auto;
   width: 0.58ch;
   height: 1.08em;
   margin-inline-start: 0.15ch;
   background: var(--accent);
-  vertical-align: -0.16em;
 }
 
 @keyframes blink {
@@ -1365,92 +1364,6 @@ main:focus {
   white-space: pre;
 }
 
-.id-head {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.id-avatar {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 3.4rem;
-  height: 3.4rem;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: var(--panel-deep);
-}
-
-.id-logo {
-  width: 2.3rem;
-  height: 2.3rem;
-}
-
-.id-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.id-name {
-  color: var(--text);
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-
-.id-handle {
-  margin-top: 0.1rem;
-  color: var(--overlay2);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.facts-list {
-  display: grid;
-  gap: 0.55rem;
-  padding-top: 0.9rem;
-}
-
-.facts-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.facts-row dt {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6ch;
-  flex: 0 0 auto;
-  color: var(--overlay2);
-  font-size: 0.74rem;
-  line-height: 1.55;
-  letter-spacing: 0.05em;
-}
-
-.facts-row dt .nf {
-  color: var(--accent);
-  font-size: 0.8rem;
-}
-
-.facts-row:nth-child(even) dt .nf {
-  color: var(--accent-alt);
-}
-
-.facts-row dd {
-  color: var(--subtext1);
-  font-size: 0.85rem;
-  line-height: 1.55;
-  text-align: end;
-}
-
 .contact-lead {
   display: flex;
   align-items: center;
@@ -1688,7 +1601,6 @@ main:focus {
 
 /* Responsive */
 @media (max-width: 1040px) {
-  .hero,
   .not-found {
     grid-template-columns: 1fr;
     gap: 2.25rem;
@@ -1702,7 +1614,6 @@ main:focus {
     padding-block: clamp(2.5rem, 6vw, 4rem) 2.5rem;
   }
 
-  .hero-card,
   .not-found-card {
     width: 100%;
     max-width: 36rem;
@@ -1846,8 +1757,8 @@ main:focus {
     transition: transform 150ms ease;
   }
 
-  .cursor {
-    animation: blink 1.15s steps(1) 4;
+  [data-typed-quote][data-typed='done'] .cursor {
+    animation: blink 1.15s steps(1) infinite;
   }
 
   .portal-card {
