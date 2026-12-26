@@ -1,7 +1,26 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import llms from 'astro-llms-md';
+import sitemap from '@astrojs/sitemap';
+import swup from '@swup/astro';
+import robots from 'astro-seo-robots';
 
 export default defineConfig({
   site: 'https://watermelonabc.top',
+  integrations: [
+    (await import('@playform/compress')).default(),
+    (await import('@playform/inline')).default(),
+    swup({
+      smoothScrolling: false,
+      reloadScripts: false,
+    }),
+    sitemap(),
+    llms(),
+    robots({
+      ai: {
+        training: false,
+      },
+    }),
+  ],
   fonts: [
     {
       provider: fontProviders.local(),

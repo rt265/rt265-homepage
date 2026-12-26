@@ -1117,6 +1117,7 @@ main:focus {
 
 .about-main .tui-panel,
 .about-side .tui-panel {
+  min-width: 0;
   padding-inline: clamp(1.2rem, 2.2vw, 1.65rem);
   padding-bottom: 1.5rem;
 }
@@ -1255,6 +1256,70 @@ main:focus {
   font-size: 0.85rem;
   font-weight: 400;
   line-height: 1;
+}
+
+.pgp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.pgp-head .panel-title {
+  margin-bottom: 0;
+}
+
+.pgp-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6ch;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--overlay0);
+  background: var(--panel-deep);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.pgp-download:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pgp-download .nf {
+  color: var(--accent-alt);
+  font-size: 0.85rem;
+}
+
+.pgp-note {
+  color: var(--subtext0);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.pgp-key {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--panel-deep);
+  color: var(--subtext1);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.pgp-key code {
+  font: inherit;
+  white-space: pre;
 }
 
 .id-head {

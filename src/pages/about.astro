@@ -1,10 +1,16 @@
 ---
+import { readFileSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import Logo from '../components/Logo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contacts, idFacts, skills, site } from '../data/site';
 
 const profileAvatar = site.profileAvatar;
+const pgpKeyFile = 'public_key_58A879.asc';
+const pgpKey = readFileSync(
+  `${process.cwd()}/public/${pgpKeyFile}`,
+  'utf8',
+).trim();
 ---
 
 <BaseLayout
@@ -105,6 +111,44 @@ const profileAvatar = site.profileAvatar;
               </div>
             </li>
           </ol>
+        </div>
+      </article>
+
+      <article
+        class="tui-panel"
+        box-="square"
+        shear-="top"
+        aria-labelledby="pgp-title"
+      >
+        <div class="panel-bar">
+          <span class="panel-tab">
+            <span class="nf nf-shield" aria-hidden="true" />
+            pgp.asc
+          </span>
+          <span class="panel-meta" aria-hidden="true">
+            04
+          </span>
+        </div>
+        <div class="panel-body">
+          <div class="pgp-head">
+            <h2 id="pgp-title" class="panel-title">
+              PGP 公钥
+            </h2>
+            <a
+              class="pgp-download"
+              href={`/${pgpKeyFile}`}
+              download={pgpKeyFile}
+            >
+              <span class="nf nf-arrow-right" aria-hidden="true" />
+              下载公钥
+            </a>
+          </div>
+          <p class="pgp-note">加密邮件或验证签名时，请使用以下公钥：</p>
+          <pre
+            class="pgp-key"
+            tabindex="0"
+            aria-label="PGP 公钥"
+          ><code>{pgpKey}</code></pre>
         </div>
       </article>
     </div>

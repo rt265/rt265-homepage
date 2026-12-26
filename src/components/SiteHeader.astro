@@ -37,3 +37,26 @@ const isCurrent = (href: string) =>
     </nav>
   </div>
 </header>
+
+<script>
+  const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+
+  const updateCurrentNav = () => {
+    const currentPath = normalizePath(window.location.pathname);
+
+    document
+      .querySelectorAll<HTMLAnchorElement>('.nav-link')
+      .forEach((link) => {
+        const targetPath = normalizePath(new URL(link.href).pathname);
+
+        if (targetPath === currentPath) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+  };
+
+  updateCurrentNav();
+  document.addEventListener('astro:page-load', updateCurrentNav);
+</script>

@@ -14,6 +14,7 @@
 - [Astro](https://astro.build/)
 - [Bun](https://bun.sh/)
 - [Oxc](https://oxc.rs/)（Oxlint、Oxfmt）
+- [Swup](https://swup.js.org/)
 - [WebTUI](https://webtui.ironclad.sh/)
 
 ## 开发
