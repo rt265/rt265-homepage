@@ -8,6 +8,10 @@
 - ☀️/🌙 支持自动/亮色/暗色三种模式，使用 Catppuccin 配色，呵护眼睛
 - 📱 良好的响应式设计，适配桌面端、平板和移动设备
 
+![Lighthouse Score](asset/Lighthouse_2026-12-26.webp)
+
+Yeppppp!
+
 ## 页面
 
 - 欢迎页 (`/`)：站点入口与个人概览
