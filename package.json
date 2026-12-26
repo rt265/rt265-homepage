@@ -16,7 +16,6 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
     "@webtui/css": "^0.1.10",
-    "@webtui/plugin-nf": "^0.1.2",
     "@webtui/theme-catppuccin": "^0.0.5",
     "astro": "^7.5.3"
   },

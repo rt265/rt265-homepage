@@ -1,7 +1,6 @@
 export interface NavItem {
   href: string;
   label: string;
-  index: string;
   icon: string;
 }
 
@@ -45,9 +44,9 @@ export const site = {
 } as const;
 
 export const navItems: NavItem[] = [
-  { href: '/', label: '欢迎', index: '01', icon: 'home' },
-  { href: '/services/', label: '服务', index: '02', icon: 'server' },
-  { href: '/about/', label: '关于', index: '03', icon: 'user' },
+  { href: '/', label: '欢迎', icon: 'home' },
+  { href: '/services/', label: '服务', icon: 'server' },
+  { href: '/about/', label: '关于', icon: 'user' },
 ];
 
 export const services: Service[] = [
@@ -75,7 +74,7 @@ export const services: Service[] = [
     index: '03',
     name: 'Openlist',
     href: 'https://pan.watermelonabc.top/',
-    host: 'memos.watermelonabc.top',
+    host: 'pan.watermelonabc.top',
     tag: 'openlist',
     accent: 'blue',
     icon: 'cloud',
