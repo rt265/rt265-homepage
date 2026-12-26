@@ -656,6 +656,7 @@ main:focus {
   flex: 0 0 auto;
   width: 4.25rem;
   height: 4.25rem;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
   background: var(--panel-deep);
 }
@@ -663,6 +664,13 @@ main:focus {
 .profile-logo {
   width: 2.9rem;
   height: 2.9rem;
+}
+
+.profile-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile-name {
@@ -1263,6 +1271,7 @@ main:focus {
   flex: 0 0 auto;
   width: 3.4rem;
   height: 3.4rem;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
   background: var(--panel-deep);
 }
@@ -1270,6 +1279,13 @@ main:focus {
 .id-logo {
   width: 2.3rem;
   height: 2.3rem;
+}
+
+.id-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .id-name {

@@ -1,3 +1,14 @@
+import type { ImageMetadata } from 'astro';
+
+export interface Site {
+  name: string;
+  handle: string;
+  url: string;
+  title: string;
+  description: string;
+  profileAvatar?: ImageMetadata | string;
+}
+
 export interface NavItem {
   href: string;
   label: string;
@@ -34,14 +45,15 @@ export interface Skill {
   detail: string;
 }
 
-export const site = {
+export const site: Site = {
   name: 'Watermelonabc',
   handle: 'rt265',
   url: 'https://watermelonabc.top',
   title: '西瓜的自留地',
   description:
     'Watermelonabc（rt265）的个人主页。福州大学计算机科学与技术系学生，CTF 选手。',
-} as const;
+  profileAvatar: '/Avatar.webp',
+};
 
 export const navItems: NavItem[] = [
   { href: '/', label: '欢迎', icon: 'home' },
@@ -104,8 +116,8 @@ export const contacts: Contact[] = [
 ];
 
 export const profileFacts: Fact[] = [
-  { label: 'role', value: '计算机科学与技术系学生', icon: 'id-card' },
-  { label: 'focus', value: '移动安全 · 二进制', icon: 'shield' },
+  { label: 'role', value: '福州大学计科本科学生', icon: 'id-card' },
+  { label: 'focus', value: '移动安全', icon: 'shield' },
   { label: 'base', value: '福建 · 福州', icon: 'map-marker' },
 ];
 

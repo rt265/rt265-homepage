@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Logo from '../components/Logo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contacts, idFacts, skills } from '../data/site';
+import { contacts, idFacts, skills, site } from '../data/site';
+
+const profileAvatar = site.profileAvatar;
 ---
 
 <BaseLayout
@@ -125,7 +128,27 @@ import { contacts, idFacts, skills } from '../data/site';
         <div class="panel-body">
           <div class="id-head">
             <div class="id-avatar">
-              <Logo class="id-logo" />
+              {typeof profileAvatar === 'string' ? (
+                <Image
+                  class="id-image"
+                  src={profileAvatar}
+                  alt={`${site.name} 的头像`}
+                  width={54}
+                  height={54}
+                  loading="eager"
+                />
+              ) : profileAvatar ? (
+                <Image
+                  class="id-image"
+                  src={profileAvatar}
+                  alt={`${site.name} 的头像`}
+                  width={54}
+                  height={54}
+                  loading="eager"
+                />
+              ) : (
+                <Logo class="id-logo" />
+              )}
             </div>
             <div>
               <h2 id="id-card-title" class="id-name">
