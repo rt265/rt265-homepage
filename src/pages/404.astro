@@ -41,11 +41,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <aside class="not-found-card" aria-label="错误信息">
       <div class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-file-text" aria-hidden="true" />
             error.log
           </span>
-          <span class="panel-meta" aria-hidden="true">
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
             <span class="nf nf-folder" aria-hidden="true" />
             ~/404
           </span>

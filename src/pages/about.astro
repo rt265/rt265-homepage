@@ -25,7 +25,9 @@ const pgpKey = readFileSync(
       cat ./about/me.md
     </p>
     <h1 id="main-content" tabindex="-1" class="page-title">
-      关于我
+      <span is-="badge" variant-="peach">
+        关于我
+      </span>  
     </h1>
     <p class="page-lead">╰(*°▽°*)╯</p>
   </header>
@@ -34,16 +36,26 @@ const pgpKey = readFileSync(
     <div class="about-main">
       <article class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-file-text" aria-hidden="true" />
             ~/about/me.md
           </span>
-          <span class="panel-meta" aria-hidden="true">
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
             01
           </span>
         </div>
         <div class="panel-body prose">
-          <h2 class="panel-title">你好，我是 Watermelonabc</h2>
+          <h2 class="panel-title">你好，我是 <span is-="badge" cap-="round" variant-="teal">Watermelonabc</span></h2>
           <p>
             <strong>福州大学计算机科学与技术系</strong>的大三学生
           </p>
@@ -56,11 +68,21 @@ const pgpKey = readFileSync(
 
       <article class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-lightbulb" aria-hidden="true" />
             skills.txt
           </span>
-          <span class="panel-meta" aria-hidden="true">
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
             02
           </span>
         </div>
@@ -84,11 +106,21 @@ const pgpKey = readFileSync(
 
       <article class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-trophy" aria-hidden="true" />
             milestones.log
           </span>
-          <span class="panel-meta" aria-hidden="true">
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
             03
           </span>
         </div>
@@ -100,14 +132,27 @@ const pgpKey = readFileSync(
                 01
               </span>
               <div>
-                <p class="timeline-kicker">
+                <p
+                  is-="badge"
+                  variant-="background1"
+                  cap-="round"
+                  class="timeline-kicker"
+                >
                   <span class="nf nf-trophy" aria-hidden="true" />
                   信息安全竞赛 · 团队一等奖
                 </p>
                 <h3 class="timeline-title">
                   第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）半决赛
                 </h3>
-                <p class="timeline-note">广东赛区</p>
+                <p
+                  is-="badge"
+                  variant-="background1"
+                  cap-="round"
+                  class="timeline-note"
+                >
+                  <span class="nf nf-map-marker" aria-hidden="true" />
+                  广东赛区
+                </p>
               </div>
             </li>
           </ol>
@@ -121,11 +166,21 @@ const pgpKey = readFileSync(
         aria-labelledby="pgp-title"
       >
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-shield" aria-hidden="true" />
             pgp.asc
           </span>
-          <span class="panel-meta" aria-hidden="true">
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
             04
           </span>
         </div>
@@ -161,11 +216,21 @@ const pgpKey = readFileSync(
         aria-labelledby="id-card-title"
       >
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-id-card" aria-hidden="true" />
             id.card
           </span>
-          <span class="panel-meta" aria-hidden="true">
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
             rt265
           </span>
         </div>
@@ -222,7 +287,12 @@ const pgpKey = readFileSync(
         aria-labelledby="contact-title"
       >
         <div class="panel-bar">
-          <span class="panel-tab">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-envelope" aria-hidden="true" />
             contact.sh
           </span>

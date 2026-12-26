@@ -496,13 +496,9 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.65ch;
-  min-height: var(--panel-bar-height);
-  padding-inline: 0.9ch;
-  background-color: var(--panel);
-  color: var(--accent-alt);
+  --badge-text: var(--accent-alt);
   font-size: 0.76rem;
   font-weight: 600;
-  line-height: 1.4;
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
@@ -515,12 +511,8 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.5ch;
-  min-height: var(--panel-bar-height);
-  padding-inline: 0.7ch;
-  background-color: var(--panel);
-  color: var(--overlay2);
+  --badge-text: var(--overlay2);
   font-size: 0.7rem;
-  line-height: 1.4;
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -624,6 +616,7 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.55ch;
+  --badge-text: var(--subtext0);
 }
 
 .hero-meta-item .nf {
@@ -873,18 +866,21 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.2ch;
-  padding: 0.12rem 0.55rem;
-  border: 1px solid var(--line);
-  background: var(--panel-deep);
-  color: var(--subtext0);
-  font-size: 0.72rem;
-  line-height: 1.5;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
-.portal-tag::before {
-  content: '#';
-  content: '#' / '';
-  color: var(--accent-alt);
+.portal-tag[data-accent='pink'] {
+  --badge-text: var(--pink);
+}
+
+.portal-tag[data-accent='green'] {
+  --badge-text: var(--green);
+}
+
+.portal-tag[data-accent='blue'] {
+  --badge-text: var(--blue);
 }
 
 .portal-go {
@@ -1213,13 +1209,12 @@ main:focus {
 }
 
 .timeline-kicker {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.6ch;
-  color: var(--accent-warm);
+  --badge-text: var(--accent-warm);
   font-size: 0.74rem;
   font-weight: 600;
-  line-height: 1.6;
   letter-spacing: 0.03em;
 }
 
@@ -1237,25 +1232,16 @@ main:focus {
 }
 
 .timeline-note {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.55ch;
   margin-top: 0.4rem;
-  color: var(--subtext0);
+  --badge-text: var(--accent-alt);
   font-size: 0.82rem;
-  line-height: 1.6;
 }
 
-.timeline-note::before {
-  content: '\f041';
-  content: '\f041' / '';
-  display: inline-block;
-  flex: 0 0 auto;
-  color: var(--accent-alt);
-  font-family: var(--font-symbols-nerd);
+.timeline-note .nf {
   font-size: 0.85rem;
-  font-weight: 400;
-  line-height: 1;
 }
 
 .pgp-head {
