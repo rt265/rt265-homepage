@@ -35,6 +35,11 @@ html {
   scrollbar-color: var(--overlay1) var(--crust);
 }
 
+html[data-webtui-theme='catppuccin-latte'] {
+  --ink: var(--base);
+  color-scheme: light;
+}
+
 body {
   min-height: 100dvh;
   display: flex;
@@ -343,6 +348,57 @@ main:focus {
 
 .brand:hover .brand-handle {
   color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--subtext1);
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.theme-toggle:hover {
+  background: color-mix(in srgb, var(--surface0) 48%, transparent);
+  color: var(--accent);
+}
+
+.theme-icon {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon-moon {
+  display: none;
+}
+
+[data-webtui-theme='catppuccin-latte'] .theme-icon-sun {
+  display: none;
+}
+
+[data-webtui-theme='catppuccin-latte'] .theme-icon-moon {
+  display: block;
 }
 
 .nav-list {
@@ -1689,7 +1745,20 @@ main:focus {
     gap: 0.55rem 0.75rem;
   }
 
+  .header-actions {
+    display: contents;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .theme-toggle {
+    order: 2;
+  }
+
   .site-nav {
+    order: 3;
     width: 100%;
   }
 
