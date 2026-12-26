@@ -23,7 +23,10 @@ import { contacts, idFacts, skills } from '../data/site';
     <div class="about-main">
       <article class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">~/about/me.md</span>
+          <span class="panel-tab">
+            <span class="nf nf-file-text" aria-hidden="true" />
+            ~/about/me.md
+          </span>
           <span class="panel-meta" aria-hidden="true">
             01
           </span>
@@ -44,7 +47,10 @@ import { contacts, idFacts, skills } from '../data/site';
 
       <article class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">skills.txt</span>
+          <span class="panel-tab">
+            <span class="nf nf-lightbulb" aria-hidden="true" />
+            skills.txt
+          </span>
           <span class="panel-meta" aria-hidden="true">
             02
           </span>
@@ -54,8 +60,8 @@ import { contacts, idFacts, skills } from '../data/site';
           <ul class="skill-grid plain-list">
             {skills.map((skill) => (
               <li class="skill-item">
-                <span class="skill-key" aria-hidden="true">
-                  {skill.key}
+                <span class="skill-icon" aria-hidden="true">
+                  <span class={`nf nf-${skill.icon}`} />
                 </span>
                 <div>
                   <h3 class="skill-name">{skill.name}</h3>
@@ -69,7 +75,10 @@ import { contacts, idFacts, skills } from '../data/site';
 
       <article class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">milestones.log</span>
+          <span class="panel-tab">
+            <span class="nf nf-trophy" aria-hidden="true" />
+            milestones.log
+          </span>
           <span class="panel-meta" aria-hidden="true">
             03
           </span>
@@ -82,7 +91,10 @@ import { contacts, idFacts, skills } from '../data/site';
                 01
               </span>
               <div>
-                <p class="timeline-kicker">信息安全竞赛 · 团队一等奖</p>
+                <p class="timeline-kicker">
+                  <span class="nf nf-trophy" aria-hidden="true" />
+                  信息安全竞赛 · 团队一等奖
+                </p>
                 <h3 class="timeline-title">
                   第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）半决赛
                 </h3>
@@ -102,7 +114,10 @@ import { contacts, idFacts, skills } from '../data/site';
         aria-labelledby="id-card-title"
       >
         <div class="panel-bar">
-          <span class="panel-tab">id.card</span>
+          <span class="panel-tab">
+            <span class="nf nf-id-card" aria-hidden="true" />
+            id.card
+          </span>
           <span class="panel-meta" aria-hidden="true">
             rt265
           </span>
@@ -122,7 +137,10 @@ import { contacts, idFacts, skills } from '../data/site';
           <dl class="facts-list">
             {idFacts.map((fact) => (
               <div class="facts-row">
-                <dt>{fact.label}</dt>
+                <dt>
+                  <span class={`nf nf-${fact.icon}`} aria-hidden="true" />
+                  {fact.label}
+                </dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
@@ -137,13 +155,19 @@ import { contacts, idFacts, skills } from '../data/site';
         aria-labelledby="contact-title"
       >
         <div class="panel-bar">
-          <span class="panel-tab">contact.sh</span>
+          <span class="panel-tab">
+            <span class="nf nf-envelope" aria-hidden="true" />
+            contact.sh
+          </span>
         </div>
         <div class="panel-body">
           <h2 id="contact-title" class="panel-title panel-title--small">
             找到我
           </h2>
-          <p class="contact-lead">Make Friends!</p>
+          <p class="contact-lead">
+            <span class="nf nf-heart" aria-hidden="true" />
+            Make Friends!
+          </p>
           <ul class="contact-list plain-list">
             {contacts.map((contact) => (
               <li>
@@ -155,14 +179,15 @@ import { contacts, idFacts, skills } from '../data/site';
                 >
                   <span class="contact-head">
                     <span class="contact-name">
-                      <span class="contact-key" aria-hidden="true">
-                        {contact.key}
+                      <span class="contact-icon" aria-hidden="true">
+                        <span class={`nf nf-${contact.icon}`} />
                       </span>
                       {contact.label}
                     </span>
-                    <span class="contact-arrow" aria-hidden="true">
-                      ↗
-                    </span>
+                    <span
+                      class="contact-arrow nf nf-external-link"
+                      aria-hidden="true"
+                    />
                   </span>
                   <span class="contact-value">{contact.value}</span>
                   <span class="visually-hidden">（在新标签页打开）</span>

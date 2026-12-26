@@ -23,19 +23,29 @@ import { profileFacts, services, site } from '../data/site';
       </h1>
       <p class="hero-lead">欢迎来到我的个人主页 q(≧▽≦q)</p>
       <p class="hero-meta">
-        <span>福建 · 福州</span>
+        <span class="hero-meta-item">
+          <span class="nf nf-map-marker" aria-hidden="true" />
+          福建 · 福州
+        </span>
         <span class="meta-sep" aria-hidden="true">
           /
         </span>
-        <span>FZU ROIS</span>
+        <span class="hero-meta-item">
+          <span class="nf nf-users" aria-hidden="true" />
+          FZU ROIS
+        </span>
       </p>
     </div>
 
     <aside class="hero-card" aria-label="个人概览">
       <div class="tui-panel" box-="square" shear-="top">
         <div class="panel-bar">
-          <span class="panel-tab">profile.json</span>
+          <span class="panel-tab">
+            <span class="nf nf-file-code" aria-hidden="true" />
+            profile.json
+          </span>
           <span class="panel-meta" aria-hidden="true">
+            <span class="nf nf-folder" aria-hidden="true" />
             ~/rt265
           </span>
         </div>
@@ -52,7 +62,10 @@ import { profileFacts, services, site } from '../data/site';
         <dl class="profile-facts">
           {profileFacts.map((fact) => (
             <div class="fact-row">
-              <dt>{fact.label}</dt>
+              <dt>
+                <span class={`nf nf-${fact.icon}`} aria-hidden="true" />
+                {fact.label}
+              </dt>
               <dd>{fact.value}</dd>
             </div>
           ))}
@@ -84,7 +97,10 @@ import { profileFacts, services, site } from '../data/site';
           <span class="portal-num">01</span>
           <span>cd ./services</span>
         </span>
-        <h3 class="portal-title">部署服务</h3>
+        <h3 class="portal-title">
+          <span class="nf nf-server" aria-hidden="true" />
+          部署服务
+        </h3>
         <span class="portal-desc">几个正在运行的小站点 OwO</span>
         <span class="portal-tags">
           {services.map((service) => (
@@ -93,9 +109,7 @@ import { profileFacts, services, site } from '../data/site';
         </span>
         <span class="portal-go">
           打开 /services
-          <span class="portal-arrow" aria-hidden="true">
-            →
-          </span>
+          <span class="nf nf-arrow-right portal-arrow" aria-hidden="true" />
         </span>
       </a>
 
@@ -104,7 +118,10 @@ import { profileFacts, services, site } from '../data/site';
           <span class="portal-num">02</span>
           <span>cat ./about</span>
         </span>
-        <h3 class="portal-title">关于我</h3>
+        <h3 class="portal-title">
+          <span class="nf nf-user" aria-hidden="true" />
+          关于我
+        </h3>
         <span class="portal-desc">我是谁 UwU</span>
         <span class="portal-tags">
           <span class="portal-tag">whoami</span>
@@ -112,9 +129,7 @@ import { profileFacts, services, site } from '../data/site';
         </span>
         <span class="portal-go">
           打开 /about
-          <span class="portal-arrow" aria-hidden="true">
-            →
-          </span>
+          <span class="nf nf-arrow-right portal-arrow" aria-hidden="true" />
         </span>
       </a>
     </div>

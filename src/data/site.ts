@@ -2,6 +2,7 @@ export interface NavItem {
   href: string;
   label: string;
   index: string;
+  icon: string;
 }
 
 export interface Service {
@@ -11,11 +12,12 @@ export interface Service {
   host: string;
   tag: string;
   accent: 'pink' | 'green' | 'blue';
+  icon: string;
   description: string;
 }
 
 export interface Contact {
-  key: string;
+  icon: string;
   label: string;
   value: string;
   href: string;
@@ -24,10 +26,11 @@ export interface Contact {
 export interface Fact {
   label: string;
   value: string;
+  icon: string;
 }
 
 export interface Skill {
-  key: string;
+  icon: string;
   name: string;
   detail: string;
 }
@@ -42,9 +45,9 @@ export const site = {
 } as const;
 
 export const navItems: NavItem[] = [
-  { href: '/', label: '欢迎', index: '01' },
-  { href: '/services/', label: '服务', index: '02' },
-  { href: '/about/', label: '关于', index: '03' },
+  { href: '/', label: '欢迎', index: '01', icon: 'home' },
+  { href: '/services/', label: '服务', index: '02', icon: 'server' },
+  { href: '/about/', label: '关于', index: '03', icon: 'user' },
 ];
 
 export const services: Service[] = [
@@ -55,6 +58,7 @@ export const services: Service[] = [
     host: 'blog.watermelonabc.top',
     tag: 'blog',
     accent: 'pink',
+    icon: 'book',
     description: '我的个人博客，记录学习笔记与日常杂记……',
   },
   {
@@ -64,6 +68,7 @@ export const services: Service[] = [
     host: 'memos.watermelonabc.top',
     tag: 'memos',
     accent: 'green',
+    icon: 'pencil',
     description: '我个人的碎碎念，感觉犯不着专门写个博文……',
   },
   {
@@ -73,25 +78,26 @@ export const services: Service[] = [
     host: 'memos.watermelonabc.top',
     tag: 'openlist',
     accent: 'blue',
+    icon: 'cloud',
     description: '我个人的中转网盘，目前主要是一些课程资料……',
   },
 ];
 
 export const contacts: Contact[] = [
   {
-    key: 'gh',
+    icon: 'github',
     label: 'GitHub',
     value: 'github.com/rt265',
     href: 'https://github.com/rt265',
   },
   {
-    key: 'log',
+    icon: 'rss',
     label: 'Blog',
     value: 'blog.watermelonabc.top',
     href: 'https://blog.watermelonabc.top/',
   },
   {
-    key: 'tv',
+    icon: 'tv',
     label: 'Bilibili',
     value: 'space.bilibili.com/23931315',
     href: 'https://space.bilibili.com/23931315',
@@ -99,24 +105,24 @@ export const contacts: Contact[] = [
 ];
 
 export const profileFacts: Fact[] = [
-  { label: 'role', value: '计算机科学与技术系学生' },
-  { label: 'focus', value: '移动安全 · 二进制' },
-  { label: 'base', value: '福建 · 福州' },
+  { label: 'role', value: '计算机科学与技术系学生', icon: 'id-card' },
+  { label: 'focus', value: '移动安全 · 二进制', icon: 'shield' },
+  { label: 'base', value: '福建 · 福州', icon: 'map-marker' },
 ];
 
 export const idFacts: Fact[] = [
-  { label: 'base', value: '福建 · 福州' },
-  { label: 'school', value: '福州大学' },
-  { label: 'major', value: '计算机科学与技术' },
-  { label: 'team', value: 'FZU ROIS' },
+  { label: 'base', value: '福建 · 福州', icon: 'map-marker' },
+  { label: 'school', value: '福州大学', icon: 'graduation-cap' },
+  { label: 'major', value: '计算机科学与技术', icon: 'book' },
+  { label: 'team', value: 'FZU ROIS', icon: 'users' },
 ];
 
 export const skills: Skill[] = [
   {
-    key: 'sec',
+    icon: 'shield',
     name: '安全基础',
     detail: 'CTF 竞赛与二进制逆向',
   },
-  { key: 'focus', name: '当前方向', detail: '移动安全' },
-  { key: 'web', name: '前端与工具', detail: '现代前端技术、Astro' },
+  { icon: 'mobile', name: '当前方向', detail: '移动安全' },
+  { icon: 'code', name: '前端与工具', detail: '现代前端技术、Astro' },
 ];

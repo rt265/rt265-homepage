@@ -7,6 +7,7 @@
       "dependencies": {
         "@fontsource-variable/jetbrains-mono": "^6.0.0",
         "@webtui/css": "^0.1.10",
+        "@webtui/plugin-nf": "^0.1.2",
         "@webtui/theme-catppuccin": "^0.0.5",
         "astro": "^7.5.3",
       },
@@ -342,6 +343,8 @@
     "@vscode/l10n": ["@vscode/l10n@0.0.18", "", {}, "sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ=="],
 
     "@webtui/css": ["@webtui/css@0.1.10", "", {}, "sha512-iovJnGDbhi0vaaOjpG+i56HGKx5hHls8JhhQxwPTl5b5ddce7PO+r7F+S4EObYjQlaa1RfClahkmpiNF+R8y8w=="],
+
+    "@webtui/plugin-nf": ["@webtui/plugin-nf@0.1.2", "", {}, "sha512-jLvg6ay1T6oXgaVR2qqBUNFIRxgajY0CruGfYww9d1a7myDnCbkKgUjKlOD7NDnrlQhTvl/ul0J45AUHNC3UDg=="],
 
     "@webtui/theme-catppuccin": ["@webtui/theme-catppuccin@0.0.5", "", {}, "sha512-Lpq6vC1pcvaszLynCpoSd96GpyzumdLGeB7eFaxBRbIbgV4YjiICZuwzi4wsT4FlWrpsefaBg5jN3UHs+wLU2Q=="],
 

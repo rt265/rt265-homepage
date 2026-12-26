@@ -7,11 +7,12 @@
 @import '@webtui/css/components/badge.css';
 @import '@webtui/css/components/separator.css';
 @import '@webtui/theme-catppuccin';
+@import '@webtui/plugin-nf';
 
 :root {
   --font-family:
     'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Mono', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', monospace;
+    'Hiragino Sans GB', 'Microsoft YaHei', monospace, 'Symbols Nerd Font';
   --font-size: 16px;
   --line-height: 1.55;
   --font-weight-bold: 700;
@@ -125,6 +126,131 @@ main:focus {
 
 .nowrap {
   white-space: nowrap;
+}
+
+/* Nerd Font icons */
+.nf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-family: 'Symbols Nerd Font';
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nf-home::before {
+  content: '\f015';
+}
+
+.nf-server::before {
+  content: '\f233';
+}
+
+.nf-user::before {
+  content: '\f007';
+}
+
+.nf-book::before {
+  content: '\f02d';
+}
+
+.nf-pencil::before {
+  content: '\f040';
+}
+
+.nf-cloud::before {
+  content: '\f0c2';
+}
+
+.nf-github::before {
+  content: '\f09b';
+}
+
+.nf-rss::before {
+  content: '\f09e';
+}
+
+.nf-tv::before {
+  content: '\f26c';
+}
+
+.nf-id-card::before {
+  content: '\f2c2';
+}
+
+.nf-shield::before {
+  content: '\f132';
+}
+
+.nf-map-marker::before {
+  content: '\f041';
+}
+
+.nf-graduation-cap::before {
+  content: '\f19d';
+}
+
+.nf-users::before {
+  content: '\f0c0';
+}
+
+.nf-mobile::before {
+  content: '\f10b';
+}
+
+.nf-code::before {
+  content: '\f121';
+}
+
+.nf-file-code::before {
+  content: '\f1c9';
+}
+
+.nf-folder::before {
+  content: '\f07b';
+}
+
+.nf-file-text::before {
+  content: '\f15c';
+}
+
+.nf-lightbulb::before {
+  content: '\f0eb';
+}
+
+.nf-trophy::before {
+  content: '\f091';
+}
+
+.nf-envelope::before {
+  content: '\f0e0';
+}
+
+.nf-heart::before {
+  content: '\f004';
+}
+
+.nf-external-link::before {
+  content: '\f08e';
+}
+
+.nf-arrow-right::before {
+  content: '\f061';
+}
+
+.nf-globe::before {
+  content: '\f0ac';
+}
+
+.nf-rocket::before {
+  content: '\f135';
+}
+
+.nf-terminal::before {
+  content: '\f120';
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {
@@ -256,9 +382,20 @@ main:focus {
   letter-spacing: 0.04em;
 }
 
+.nav-icon {
+  align-self: center;
+  color: var(--overlay2);
+  font-size: 0.88rem;
+  transition: color 160ms ease;
+}
+
 .nav-link:hover {
   background: color-mix(in srgb, var(--surface0) 48%, transparent);
   color: var(--text);
+}
+
+.nav-link:hover .nav-icon {
+  color: var(--accent-alt);
 }
 
 .nav-link[aria-current='page'] {
@@ -268,7 +405,8 @@ main:focus {
   font-weight: 600;
 }
 
-.nav-link[aria-current='page'] .nav-index {
+.nav-link[aria-current='page'] .nav-index,
+.nav-link[aria-current='page'] .nav-icon {
   color: var(--accent-alt);
 }
 
@@ -300,6 +438,11 @@ main:focus {
 
 .footer-tech span {
   color: var(--accent-alt);
+}
+
+.footer-tech .nf {
+  margin-inline-end: 0.55ch;
+  font-size: 0.9em;
 }
 
 /* Shared typography */
@@ -353,6 +496,7 @@ main:focus {
 .panel-tab {
   display: inline-flex;
   align-items: center;
+  gap: 0.65ch;
   height: var(--panel-bar-height);
   padding-inline: 0.9ch;
   background-color: var(--panel);
@@ -364,9 +508,14 @@ main:focus {
   white-space: nowrap;
 }
 
+.panel-tab .nf {
+  font-size: 0.88rem;
+}
+
 .panel-meta {
   display: inline-flex;
   align-items: center;
+  gap: 0.5ch;
   height: var(--panel-bar-height);
   padding-inline: 0.7ch;
   background-color: var(--panel);
@@ -375,6 +524,10 @@ main:focus {
   line-height: var(--panel-bar-height);
   letter-spacing: 0.06em;
   white-space: nowrap;
+}
+
+.panel-meta .nf {
+  font-size: 0.8rem;
 }
 
 .panel-body {
@@ -534,6 +687,17 @@ main:focus {
   letter-spacing: 0.04em;
 }
 
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55ch;
+}
+
+.hero-meta-item .nf {
+  color: var(--accent-alt);
+  font-size: 0.84rem;
+}
+
 .meta-sep {
   color: var(--surface2);
 }
@@ -596,11 +760,19 @@ main:focus {
 }
 
 .fact-row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55ch;
   color: var(--accent);
   font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.55;
   letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.fact-row dt .nf {
+  font-size: 0.86rem;
 }
 
 .fact-row:nth-child(even) dt {
@@ -722,6 +894,9 @@ main:focus {
 }
 
 .portal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7ch;
   margin-top: 0.2rem;
   color: var(--text);
   font-size: 1.3rem;
@@ -731,7 +906,14 @@ main:focus {
   transition: color 160ms ease;
 }
 
-.portal-card:hover .portal-title {
+.portal-title .nf {
+  color: var(--accent-alt);
+  font-size: 0.84em;
+  transition: color 160ms ease;
+}
+
+.portal-card:hover .portal-title,
+.portal-card:hover .portal-title .nf {
   color: var(--accent);
 }
 
@@ -873,19 +1055,62 @@ main:focus {
 }
 
 .service-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
   color: var(--overlay2);
   font-size: 0.74rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
+.service-host .nf {
+  color: var(--accent-alt);
+  font-size: 0.86rem;
+}
+
 .service-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
   margin-top: 0.55rem;
   color: var(--text);
   font-size: clamp(1.28rem, 2.4vw, 1.65rem);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.02em;
+}
+
+.service-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-deep);
+  color: var(--accent-alt);
+  font-size: 1.02rem;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.service-card[data-accent='pink'] .service-icon {
+  color: var(--pink);
+}
+
+.service-card[data-accent='green'] .service-icon {
+  color: var(--green);
+}
+
+.service-card[data-accent='blue'] .service-icon {
+  color: var(--blue);
+}
+
+.service-card:hover .service-icon {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel-deep));
 }
 
 .service-link {
@@ -1049,28 +1274,26 @@ main:focus {
 
 .skill-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.8rem;
   padding: 0.9rem 0.95rem;
   border: 1px solid var(--line);
   background: var(--panel-deep);
 }
 
-.skill-key {
+.skill-icon {
+  display: grid;
+  place-items: center;
   flex: 0 0 auto;
-  min-width: 4.6ch;
-  padding: 0.08rem 0.35rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   background: color-mix(in srgb, var(--accent) 9%, transparent);
   color: var(--accent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.6;
-  letter-spacing: 0.03em;
-  text-align: center;
+  font-size: 0.98rem;
 }
 
-.skill-item:nth-child(even) .skill-key {
+.skill-item:nth-child(even) .skill-icon {
   border-color: color-mix(in srgb, var(--accent-alt) 38%, transparent);
   background: color-mix(in srgb, var(--accent-alt) 9%, transparent);
   color: var(--accent-alt);
@@ -1114,11 +1337,18 @@ main:focus {
 }
 
 .timeline-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
   color: var(--accent-warm);
   font-size: 0.74rem;
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: 0.03em;
+}
+
+.timeline-kicker .nf {
+  font-size: 0.9em;
 }
 
 .timeline-title {
@@ -1141,12 +1371,14 @@ main:focus {
 }
 
 .timeline-note::before {
-  content: '';
+  content: '\f041';
   display: inline-block;
   flex: 0 0 auto;
-  width: 0.42rem;
-  height: 0.42rem;
-  background: var(--accent-alt);
+  color: var(--accent-alt);
+  font-family: 'Symbols Nerd Font';
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .id-head {
@@ -1201,11 +1433,23 @@ main:focus {
 }
 
 .facts-row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6ch;
   flex: 0 0 auto;
   color: var(--overlay2);
   font-size: 0.74rem;
   line-height: 1.55;
   letter-spacing: 0.05em;
+}
+
+.facts-row dt .nf {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.facts-row:nth-child(even) dt .nf {
+  color: var(--accent-alt);
 }
 
 .facts-row dd {
@@ -1216,9 +1460,17 @@ main:focus {
 }
 
 .contact-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
   color: var(--subtext0);
   font-size: 0.86rem;
   line-height: 1.7;
+}
+
+.contact-lead .nf {
+  color: var(--accent);
+  font-size: 0.86rem;
 }
 
 .contact-list {
@@ -1262,18 +1514,24 @@ main:focus {
   line-height: 1.5;
 }
 
-.contact-key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 3.2ch;
-  padding: 0.02rem 0.35rem;
+.contact-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
   border: 1px solid var(--line-strong);
   background: var(--panel);
   color: var(--accent-alt);
-  font-size: 0.68rem;
-  font-weight: 500;
-  line-height: 1.6;
+  font-size: 0.82rem;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.contact-card:hover .contact-icon {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .contact-arrow {

@@ -22,7 +22,11 @@ import { services } from '../data/site';
 
   <div class="services-list">
     {services.map((service) => (
-      <article class="service-card tui-panel" box-="square">
+      <article
+        class="service-card tui-panel"
+        box-="square"
+        data-accent={service.accent}
+      >
         <div class="service-content">
           <div class="service-meta">
             <span class="service-index" aria-hidden="true">
@@ -37,6 +41,7 @@ import { services } from '../data/site';
               {service.tag}
             </span>
             <span class="service-host">
+              <span class="nf nf-globe" aria-hidden="true" />
               {service.host.split('/').map((part, index, parts) => (
                 <>
                   {part}
@@ -50,6 +55,9 @@ import { services } from '../data/site';
             </span>
           </div>
           <h2 class="service-title">
+            <span class="service-icon" aria-hidden="true">
+              <span class={`nf nf-${service.icon}`} />
+            </span>
             <a
               class="service-link"
               href={service.href}
@@ -63,7 +71,7 @@ import { services } from '../data/site';
           <p class="service-desc">{service.description}</p>
         </div>
         <span class="service-go" aria-hidden="true">
-          ↗
+          <span class="nf nf-external-link" />
         </span>
       </article>
     ))}
