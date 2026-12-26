@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 · Watermelonabc" description="页面未找到" noindex>
+  <section class="not-found" aria-labelledby="main-content">
+    <div class="not-found-copy">
+      <p class="eyebrow">
+        <span class="eyebrow-prompt" aria-hidden="true">
+          $
+        </span>
+        cat ./404
+      </p>
+      <h1 id="main-content" tabindex="-1">
+        <span class="not-found-code">
+          <span class="hl-pink">4</span>
+          <span class="hl-green">0</span>
+          <span class="hl-pink">4</span>
+        </span>
+        <span class="not-found-heading">页面走丢了</span>
+      </h1>
+      <p class="not-found-lead">
+        你要找的页面不在这里，可能输错了地址，或者它已经搬走了 QAQ
+      </p>
+      <div class="not-found-actions">
+        <a class="not-found-btn not-found-btn--primary" href="/">
+          <span class="nf nf-home" aria-hidden="true" />
+          回到首页
+        </a>
+        <a class="not-found-btn" href="/services/">
+          <span class="nf nf-server" aria-hidden="true" />
+          部署服务
+        </a>
+        <a class="not-found-btn" href="/about/">
+          <span class="nf nf-user" aria-hidden="true" />
+          关于我
+        </a>
+      </div>
+    </div>
+
+    <aside class="not-found-card" aria-label="错误信息">
+      <div class="tui-panel" box-="square" shear-="top">
+        <div class="panel-bar">
+          <span class="panel-tab">
+            <span class="nf nf-file-text" aria-hidden="true" />
+            error.log
+          </span>
+          <span class="panel-meta" aria-hidden="true">
+            <span class="nf nf-folder" aria-hidden="true" />
+            ~/404
+          </span>
+        </div>
+        <dl class="error-facts">
+          <div class="error-row">
+            <dt>status</dt>
+            <dd>404 Not Found</dd>
+          </div>
+          <div class="error-row">
+            <dt>message</dt>
+            <dd>请求的页面不存在</dd>
+          </div>
+          <div class="error-row">
+            <dt>hint</dt>
+            <dd>检查链接是否正确，或回到首页再逛逛</dd>
+          </div>
+        </dl>
+        <div is-="separator" variant-="background2"></div>
+        <p class="error-prompt">
+          <span class="quote-mark" aria-hidden="true">
+            &gt;
+          </span>
+          <span>cd ~</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>
