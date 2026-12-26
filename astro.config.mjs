@@ -8,7 +8,6 @@ export default defineConfig({
   site: 'https://watermelonabc.top',
   integrations: [
     (await import('@playform/compress')).default(),
-    (await import('@playform/inline')).default(),
     swup({
       theme: 'slide',
       smoothScrolling: false,
