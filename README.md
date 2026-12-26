@@ -43,4 +43,8 @@ bun run preview
 
 Copyright (c) 2026 rt265
 
-代码以 MIT 协议授权，详见 [LICENSE](LICENSE)。具体内容保留所有权利 (All Rights Reserved)
+代码（模板、组件、样式、脚本与配置）以 MIT 协议授权，详见 [LICENSE](LICENSE)。
+
+站点内容保留所有权利 (All Rights Reserved)，涵盖站点文案、个人信息、服务列表与站点图标。
+
+第三方依赖、字体与图像遵循各自的许可协议。
