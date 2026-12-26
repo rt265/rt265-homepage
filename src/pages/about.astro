@@ -15,7 +15,9 @@ import { contacts, idFacts, skills } from '../data/site';
       </span>
       cat ./about/me.md
     </p>
-    <h1 class="page-title">关于我</h1>
+    <h1 id="main-content" tabindex="-1" class="page-title">
+      关于我
+    </h1>
     <p class="page-lead">╰(*°▽°*)╯</p>
   </header>
 
@@ -32,9 +34,7 @@ import { contacts, idFacts, skills } from '../data/site';
           </span>
         </div>
         <div class="panel-body prose">
-          <h2 class="panel-title">
-            <span class="nowrap">你好，我是</span> Watermelonabc
-          </h2>
+          <h2 class="panel-title">你好，我是 Watermelonabc</h2>
           <p>
             <strong>福州大学计算机科学与技术系</strong>的大三学生
           </p>
@@ -107,7 +107,7 @@ import { contacts, idFacts, skills } from '../data/site';
     </div>
 
     <aside class="about-side" aria-label="个人资料与联系方式">
-      <section
+      <article
         class="tui-panel"
         box-="double"
         shear-="top"
@@ -146,9 +146,9 @@ import { contacts, idFacts, skills } from '../data/site';
             ))}
           </dl>
         </div>
-      </section>
+      </article>
 
-      <section
+      <article
         class="tui-panel"
         box-="square"
         shear-="top"
@@ -196,7 +196,7 @@ import { contacts, idFacts, skills } from '../data/site';
             ))}
           </ul>
         </div>
-      </section>
+      </article>
     </aside>
   </div>
 </BaseLayout>

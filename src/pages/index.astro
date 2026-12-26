@@ -5,7 +5,7 @@ import { profileFacts, services, site } from '../data/site';
 ---
 
 <BaseLayout title={site.title} description={site.description}>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">
         <span class="eyebrow-prompt" aria-hidden="true">
@@ -13,7 +13,7 @@ import { profileFacts, services, site } from '../data/site';
         </span>
         whoami
       </p>
-      <h1 id="hero-title" class="hero-title">
+      <h1 id="main-content" tabindex="-1" class="hero-title">
         <span class="hero-greeting">你好，我是</span>
         <span class="hero-name">
           <span class="hl-pink">Watermelon</span>
@@ -82,11 +82,9 @@ import { profileFacts, services, site } from '../data/site';
     </aside>
   </section>
 
-  <section class="explore" aria-labelledby="explore-title">
+  <section class="explore">
     <div class="section-head">
-      <h2 id="explore-title" class="section-heading">
-        继续探索
-      </h2>
+      <h2 class="section-heading">继续探索</h2>
       <p class="section-note" aria-hidden="true">
         02 routes
       </p>

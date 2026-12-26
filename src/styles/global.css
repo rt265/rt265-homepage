@@ -1,6 +1,5 @@
 @layer base, utils, components;
 
-@import '@fontsource-variable/jetbrains-mono';
 @import '@webtui/css/base.css';
 @import '@webtui/css/utils/box.css';
 @import '@webtui/css/components/typography.css';
@@ -8,19 +7,9 @@
 @import '@webtui/css/components/separator.css';
 @import '@webtui/theme-catppuccin';
 
-@font-face {
-  font-family: 'Symbols Nerd Font';
-  src: url('../assets/fonts/SymbolsNerdFont-Regular.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 :root {
-  --font-family:
-    'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Mono', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', monospace, 'Symbols Nerd Font';
-  --font-size: 16px;
+  --font-family: var(--font-jetbrains-mono);
+  --font-size: medium;
   --line-height: 1.55;
   --font-weight-bold: 700;
   --accent: var(--pink);
@@ -38,9 +27,10 @@
 }
 
 html {
+  color-scheme: dark;
   background-color: var(--crust);
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
-  scrollbar-color: var(--surface1) var(--crust);
+  scrollbar-color: var(--overlay1) var(--crust);
 }
 
 body {
@@ -132,17 +122,13 @@ main:focus {
   display: none;
 }
 
-.nowrap {
-  white-space: nowrap;
-}
-
 /* Nerd Font icons */
 .nf {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  font-family: 'Symbols Nerd Font';
+  font-family: var(--font-symbols-nerd);
   font-style: normal;
   font-weight: 400;
   line-height: 1;
@@ -286,7 +272,6 @@ main:focus {
   font-weight: 700;
   text-decoration: none;
   transform: translateY(-200%);
-  transition: transform 150ms ease;
 }
 
 .skip-link:focus,
@@ -504,20 +489,20 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  height: var(--panel-bar-height);
+  min-height: var(--panel-bar-height);
 }
 
 .panel-tab {
   display: inline-flex;
   align-items: center;
   gap: 0.65ch;
-  height: var(--panel-bar-height);
+  min-height: var(--panel-bar-height);
   padding-inline: 0.9ch;
   background-color: var(--panel);
   color: var(--accent-alt);
   font-size: 0.76rem;
   font-weight: 600;
-  line-height: var(--panel-bar-height);
+  line-height: 1.4;
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
@@ -530,12 +515,12 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 0.5ch;
-  height: var(--panel-bar-height);
+  min-height: var(--panel-bar-height);
   padding-inline: 0.7ch;
   background-color: var(--panel);
   color: var(--overlay2);
   font-size: 0.7rem;
-  line-height: var(--panel-bar-height);
+  line-height: 1.4;
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
@@ -551,7 +536,7 @@ main:focus {
 .panel-title {
   margin-bottom: 1rem;
   color: var(--text);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.02em;
@@ -596,7 +581,7 @@ main:focus {
   display: block;
   margin-bottom: 0.55rem;
   color: var(--subtext0);
-  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.18rem);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.04em;
@@ -604,7 +589,7 @@ main:focus {
 
 .hero-name {
   display: block;
-  font-size: clamp(2.1rem, 8vw, 3.8rem);
+  font-size: clamp(2.1rem, 1.2rem + 5vw, 3.8rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -618,7 +603,7 @@ main:focus {
   max-width: 32rem;
   margin-top: 1.5rem;
   color: var(--subtext1);
-  font-size: clamp(0.98rem, 1.25vw, 1.06rem);
+  font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.06rem);
   line-height: 1.9;
   text-wrap: pretty;
 }
@@ -756,7 +741,6 @@ main:focus {
   margin-inline-start: 0.15ch;
   background: var(--accent);
   vertical-align: -0.16em;
-  animation: blink 1.15s steps(1) infinite;
 }
 
 @keyframes blink {
@@ -807,7 +791,7 @@ main:focus {
 }
 
 .portal-card {
-  --box-border-color: var(--line);
+  --box-border-color: var(--overlay0);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -815,14 +799,11 @@ main:focus {
   background: var(--panel);
   color: var(--text);
   text-decoration: none;
-  transition:
-    transform 180ms ease,
-    background-color 180ms ease;
+  transition: background-color 180ms ease;
 }
 
 .portal-card:hover {
   --box-border-color: var(--accent);
-  transform: translateY(-3px);
 }
 
 .portal-top {
@@ -894,6 +875,7 @@ main:focus {
 
 .portal-tag::before {
   content: '#';
+  content: '#' / '';
   color: var(--accent-alt);
 }
 
@@ -913,14 +895,6 @@ main:focus {
   color: var(--accent);
 }
 
-.portal-arrow {
-  transition: transform 180ms ease;
-}
-
-.portal-card:hover .portal-arrow {
-  transform: translateX(4px);
-}
-
 /* Inner page heading */
 .page-head {
   padding-block: clamp(2.75rem, 6vw, 4.25rem) clamp(1.75rem, 4vw, 2.5rem);
@@ -931,7 +905,7 @@ main:focus {
 }
 
 .page-title {
-  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 3.75rem);
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -943,7 +917,7 @@ main:focus {
   max-width: 42rem;
   margin-top: 1rem;
   color: var(--subtext0);
-  font-size: clamp(0.96rem, 1.2vw, 1.04rem);
+  font-size: clamp(0.96rem, 0.88rem + 0.35vw, 1.04rem);
   line-height: 1.85;
   text-wrap: pretty;
 }
@@ -955,7 +929,7 @@ main:focus {
 }
 
 .service-card {
-  --box-border-color: var(--line-strong);
+  --box-border-color: var(--overlay0);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -963,12 +937,10 @@ main:focus {
   gap: 1.25rem;
   padding: 1.45rem 1.55rem;
   background: var(--panel);
-  transition: transform 180ms ease;
 }
 
 .service-card:hover {
   --box-border-color: var(--accent);
-  transform: translateY(-3px);
 }
 
 .service-card:has(.service-link:focus-visible) {
@@ -1023,7 +995,7 @@ main:focus {
   gap: 0.85rem;
   margin-top: 0.55rem;
   color: var(--text);
-  font-size: clamp(1.28rem, 2.4vw, 1.65rem);
+  font-size: clamp(1.28rem, 1.1rem + 0.9vw, 1.65rem);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -1102,7 +1074,6 @@ main:focus {
   font-size: 1.1rem;
   line-height: 1;
   transition:
-    transform 180ms ease,
     background-color 180ms ease,
     border-color 180ms ease,
     color 180ms ease;
@@ -1112,7 +1083,6 @@ main:focus {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--ink);
-  transform: translate(2px, -2px);
 }
 
 /* About */
@@ -1157,7 +1127,6 @@ main:focus {
 .prose strong {
   color: var(--text);
   font-weight: 700;
-  white-space: nowrap;
 }
 
 .skill-grid {
@@ -1270,10 +1239,11 @@ main:focus {
 
 .timeline-note::before {
   content: '\f041';
+  content: '\f041' / '';
   display: inline-block;
   flex: 0 0 auto;
   color: var(--accent-alt);
-  font-family: 'Symbols Nerd Font';
+  font-family: var(--font-symbols-nerd);
   font-size: 0.85rem;
   font-weight: 400;
   line-height: 1;
@@ -1382,17 +1352,14 @@ main:focus {
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.75rem 0.85rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--overlay0);
   background: var(--panel-deep);
   text-decoration: none;
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .contact-card:hover {
   border-color: var(--accent);
-  transform: translateX(3px);
 }
 
 .contact-head {
@@ -1435,14 +1402,11 @@ main:focus {
 .contact-arrow {
   color: var(--overlay2);
   font-size: 0.9rem;
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
+  transition: color 160ms ease;
 }
 
 .contact-card:hover .contact-arrow {
   color: var(--accent);
-  transform: translate(2px, -2px);
 }
 
 .contact-value {
@@ -1585,18 +1549,70 @@ main:focus {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link {
+    transition: transform 150ms ease;
   }
 
   .cursor {
-    opacity: 1;
-    animation: none;
+    animation: blink 1.15s steps(1) 4;
+  }
+
+  .portal-card {
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .portal-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .portal-arrow {
+    transition: transform 180ms ease;
+  }
+
+  .portal-card:hover .portal-arrow {
+    transform: translateX(4px);
+  }
+
+  .service-card {
+    transition: transform 180ms ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .service-go {
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .service-card:hover .service-go {
+    transform: translate(2px, -2px);
+  }
+
+  .contact-card {
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .contact-card:hover {
+    transform: translateX(3px);
+  }
+
+  .contact-arrow {
+    transition:
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .contact-card:hover .contact-arrow {
+    transform: translate(2px, -2px);
   }
 }
