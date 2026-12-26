@@ -10,6 +10,7 @@ export default defineConfig({
     (await import('@playform/compress')).default(),
     (await import('@playform/inline')).default(),
     swup({
+      theme: 'slide',
       smoothScrolling: false,
       reloadScripts: false,
     }),

@@ -29,6 +29,8 @@
 html {
   color-scheme: dark;
   background-color: var(--crust);
+  --swup-slide-theme-duration-fade: 0.15s;
+  --swup-slide-theme-duration-slide: 0.2s;
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
   scrollbar-color: var(--overlay1) var(--crust);
 }
