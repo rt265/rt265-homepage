@@ -1,0 +1,24 @@
+.claude/
+
+# Astro generated types
+.astro/
+
+# Build output
+dist/
+
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Logs
+logs
+*.log
+
+# Coverage directory used by tools like istanbul
+coverage
+*.lcov

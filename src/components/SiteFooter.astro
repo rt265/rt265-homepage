@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>
+      © {year} {site.name}. All right reserved.
+    </p>
+    <a
+      href="https://beian.miit.gov.cn/"
+      target="_blank"
+      rel="noopener"
+      class="transition link text-(--primary-ink) font-medium"
+    >
+      闽ICP备2026036184号-1
+    </a>
+    <p class="footer-tech">
+      Powered by Astro <span aria-hidden="true">+</span> WebTUI{' '}
+      <span aria-hidden="true">+</span> ESA
+    </p>
+  </div>
+</footer>

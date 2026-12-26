@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/site';
+---
+
+<BaseLayout
+  title="部署服务 · Watermelonabc"
+  description="Watermelonabc 部署和维护的服务"
+>
+  <header class="page-head">
+    <p class="eyebrow">
+      <span class="eyebrow-prompt" aria-hidden="true">
+        $
+      </span>
+      ls ./services
+    </p>
+    <h1 class="page-title">部署服务</h1>
+    <p class="page-lead">
+      这里是我部署和维护的一些小站点。欢迎随时过去看看 ^-^
+    </p>
+  </header>
+
+  <div class="services-list">
+    {services.map((service) => (
+      <article class="service-card tui-panel" box-="square">
+        <div class="service-content">
+          <div class="service-meta">
+            <span class="service-index" aria-hidden="true">
+              {service.index}
+            </span>
+            <span
+              is-="badge"
+              variant-={service.accent}
+              cap-="round"
+              class="service-badge"
+            >
+              {service.tag}
+            </span>
+            <span class="service-host">
+              {service.host.split('/').map((part, index, parts) => (
+                <>
+                  {part}
+                  {index < parts.length - 1 && (
+                    <>
+                      /<wbr />
+                    </>
+                  )}
+                </>
+              ))}
+            </span>
+          </div>
+          <h2 class="service-title">
+            <a
+              class="service-link"
+              href={service.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {service.name}
+              <span class="visually-hidden">（在新标签页打开）</span>
+            </a>
+          </h2>
+          <p class="service-desc">{service.description}</p>
+        </div>
+        <span class="service-go" aria-hidden="true">
+          ↗
+        </span>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

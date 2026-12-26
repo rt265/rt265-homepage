@@ -1,0 +1,177 @@
+---
+import Logo from '../components/Logo.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contacts, idFacts, skills } from '../data/site';
+---
+
+<BaseLayout
+  title="关于我 · Watermelonabc"
+  description="关于 Watermelonabc：福州大学计算机科学与技术系学生，FZU ROIS 队员，CTF 选手。"
+>
+  <header class="page-head">
+    <p class="eyebrow">
+      <span class="eyebrow-prompt" aria-hidden="true">
+        $
+      </span>
+      cat ./about/me.md
+    </p>
+    <h1 class="page-title">关于我</h1>
+    <p class="page-lead">╰(*°▽°*)╯</p>
+  </header>
+
+  <div class="about-layout">
+    <div class="about-main">
+      <article class="tui-panel" box-="square" shear-="top">
+        <div class="panel-bar">
+          <span class="panel-tab">~/about/me.md</span>
+          <span class="panel-meta" aria-hidden="true">
+            01
+          </span>
+        </div>
+        <div class="panel-body prose">
+          <h2 class="panel-title">
+            <span class="nowrap">你好，我是</span> Watermelonabc
+          </h2>
+          <p>
+            <strong>福州大学计算机科学与技术系</strong>的大三学生
+          </p>
+          <p>
+            <strong>FZU ROIS</strong> 团队 2024 级正式队员
+          </p>
+          <p>浓度不太高的 Furry</p>
+        </div>
+      </article>
+
+      <article class="tui-panel" box-="square" shear-="top">
+        <div class="panel-bar">
+          <span class="panel-tab">skills.txt</span>
+          <span class="panel-meta" aria-hidden="true">
+            02
+          </span>
+        </div>
+        <div class="panel-body">
+          <h2 class="panel-title">技能与方向</h2>
+          <ul class="skill-grid plain-list">
+            {skills.map((skill) => (
+              <li class="skill-item">
+                <span class="skill-key" aria-hidden="true">
+                  {skill.key}
+                </span>
+                <div>
+                  <h3 class="skill-name">{skill.name}</h3>
+                  <p class="skill-detail">{skill.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+
+      <article class="tui-panel" box-="square" shear-="top">
+        <div class="panel-bar">
+          <span class="panel-tab">milestones.log</span>
+          <span class="panel-meta" aria-hidden="true">
+            03
+          </span>
+        </div>
+        <div class="panel-body">
+          <h2 class="panel-title">一点足迹</h2>
+          <ol class="timeline plain-list">
+            <li class="timeline-item">
+              <span class="timeline-index" aria-hidden="true">
+                01
+              </span>
+              <div>
+                <p class="timeline-kicker">信息安全竞赛 · 团队一等奖</p>
+                <h3 class="timeline-title">
+                  第十九届全国大学生信息安全竞赛（创新实践能力赛）暨第三届“长城杯”网数智安全大赛（防护赛）半决赛
+                </h3>
+                <p class="timeline-note">广东赛区</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+    </div>
+
+    <aside class="about-side" aria-label="个人资料与联系方式">
+      <section
+        class="tui-panel"
+        box-="double"
+        shear-="top"
+        aria-labelledby="id-card-title"
+      >
+        <div class="panel-bar">
+          <span class="panel-tab">id.card</span>
+          <span class="panel-meta" aria-hidden="true">
+            rt265
+          </span>
+        </div>
+        <div class="panel-body">
+          <div class="id-head">
+            <div class="id-avatar">
+              <Logo class="id-logo" />
+            </div>
+            <div>
+              <h2 id="id-card-title" class="id-name">
+                Watermelonabc
+              </h2>
+              <p class="id-handle">@rt265</p>
+            </div>
+          </div>
+          <dl class="facts-list">
+            {idFacts.map((fact) => (
+              <div class="facts-row">
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section
+        class="tui-panel"
+        box-="square"
+        shear-="top"
+        aria-labelledby="contact-title"
+      >
+        <div class="panel-bar">
+          <span class="panel-tab">contact.sh</span>
+        </div>
+        <div class="panel-body">
+          <h2 id="contact-title" class="panel-title panel-title--small">
+            找到我
+          </h2>
+          <p class="contact-lead">Make Friends!</p>
+          <ul class="contact-list plain-list">
+            {contacts.map((contact) => (
+              <li>
+                <a
+                  class="contact-card"
+                  href={contact.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="contact-head">
+                    <span class="contact-name">
+                      <span class="contact-key" aria-hidden="true">
+                        {contact.key}
+                      </span>
+                      {contact.label}
+                    </span>
+                    <span class="contact-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </span>
+                  <span class="contact-value">{contact.value}</span>
+                  <span class="visually-hidden">（在新标签页打开）</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

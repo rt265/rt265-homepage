@@ -1,0 +1,45 @@
+# Watermelonabc's Homepage
+
+基于 Astro 与 WebTUI 构建的个人主页，包含欢迎页、部署服务页与关于页。
+
+## 页面
+
+- 欢迎页 (`/`)：站点入口与个人概览
+- 部署服务页 (`/services/`)：部署和维护的服务列表
+- 关于页 (`/about/`)：个人信息、技能、经历与联系方式
+
+## 技术栈
+
+- [Astro](https://astro.build/)
+- [Bun](https://bun.sh/)
+- [Oxc](https://oxc.rs/)（Oxlint、Oxfmt）
+- [WebTUI](https://webtui.ironclad.sh/)
+
+## 开发
+
+```sh
+bun install
+bun run dev
+```
+
+代码检查与格式化使用 Oxc 工具链：Oxlint 负责 lint，Oxfmt 负责格式化 `.astro`、CSS、TypeScript、JSON 与 Markdown 等文件。
+
+常用检查与构建命令：
+
+```sh
+bun run check
+bun run lint
+bun run format:check
+bun run build
+bun run preview
+```
+
+`bun run format` 与 `bun run lint:fix` 可以直接应用格式化和可自动修复的 lint 建议。
+
+站点文案、导航、服务列表与联系方式集中在 `src/data/site.ts`，全局样式位于 `src/styles/global.css`。
+
+## License
+
+Copyright (c) 2026 rt265
+
+代码以 MIT 协议授权，详见 [LICENSE](LICENSE)。具体内容保留所有权利 (All Rights Reserved)

@@ -1,0 +1,122 @@
+---
+import Logo from '../components/Logo.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profileFacts, services, site } from '../data/site';
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="eyebrow-prompt" aria-hidden="true">
+          $
+        </span>
+        whoami
+      </p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-greeting">你好，我是</span>
+        <span class="hero-name">
+          <span class="hl-pink">Watermelon</span>
+          <span class="hl-green">abc</span>
+          <span class="hero-dot">.</span>
+        </span>
+      </h1>
+      <p class="hero-lead">欢迎来到我的个人主页 q(≧▽≦q)</p>
+      <p class="hero-meta">
+        <span>福建 · 福州</span>
+        <span class="meta-sep" aria-hidden="true">
+          /
+        </span>
+        <span>FZU ROIS</span>
+      </p>
+    </div>
+
+    <aside class="hero-card" aria-label="个人概览">
+      <div class="tui-panel" box-="square" shear-="top">
+        <div class="panel-bar">
+          <span class="panel-tab">profile.json</span>
+          <span class="panel-meta" aria-hidden="true">
+            ~/rt265
+          </span>
+        </div>
+        <div class="profile-top">
+          <div class="profile-avatar">
+            <Logo class="profile-logo" />
+          </div>
+          <div>
+            <p class="profile-name">{site.name}</p>
+            <p class="profile-handle">@{site.handle}</p>
+          </div>
+        </div>
+        <div is-="separator" variant-="background2"></div>
+        <dl class="profile-facts">
+          {profileFacts.map((fact) => (
+            <div class="fact-row">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div is-="separator" variant-="background2"></div>
+        <p class="profile-quote">
+          <span class="quote-mark" aria-hidden="true">
+            &gt;
+          </span>
+          <span>追寻各色世界</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="explore" aria-labelledby="explore-title">
+    <div class="section-head">
+      <h2 id="explore-title" class="section-heading">
+        继续探索
+      </h2>
+      <p class="section-note" aria-hidden="true">
+        02 routes
+      </p>
+    </div>
+    <div class="portal-grid">
+      <a class="portal-card" href="/services/" box-="square">
+        <span class="portal-top">
+          <span class="portal-num">01</span>
+          <span>cd ./services</span>
+        </span>
+        <h3 class="portal-title">部署服务</h3>
+        <span class="portal-desc">几个正在运行的小站点 OwO</span>
+        <span class="portal-tags">
+          {services.map((service) => (
+            <span class="portal-tag">{service.tag}</span>
+          ))}
+        </span>
+        <span class="portal-go">
+          打开 /services
+          <span class="portal-arrow" aria-hidden="true">
+            →
+          </span>
+        </span>
+      </a>
+
+      <a class="portal-card" href="/about/" box-="square">
+        <span class="portal-top">
+          <span class="portal-num">02</span>
+          <span>cat ./about</span>
+        </span>
+        <h3 class="portal-title">关于我</h3>
+        <span class="portal-desc">我是谁 UwU</span>
+        <span class="portal-tags">
+          <span class="portal-tag">whoami</span>
+          <span class="portal-tag">FZU ROIS</span>
+        </span>
+        <span class="portal-go">
+          打开 /about
+          <span class="portal-arrow" aria-hidden="true">
+            →
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { navItems, site } from '../data/site';
+
+const { name, handle } = site;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) =>
+  (href.replace(/\/+$/, '') || '/') === currentPath;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <Logo class="logo-mark" />
+      <span class="brand-name">
+        <span>{name}</span>
+        <span class="brand-handle">@{handle}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <ul class="nav-list plain-list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              class="nav-link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              <span class="nav-index" aria-hidden="true">
+                {item.index}
+              </span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
