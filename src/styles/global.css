@@ -379,7 +379,7 @@ main:focus {
 }
 
 .theme-icon {
-  display: block;
+  display: none;
   width: 1.05rem;
   height: 1.05rem;
   fill: none;
@@ -389,15 +389,14 @@ main:focus {
   stroke-linejoin: round;
 }
 
-.theme-icon-moon {
-  display: none;
+.theme-icon-auto path {
+  fill: currentColor;
+  stroke: none;
 }
 
-[data-webtui-theme='catppuccin-latte'] .theme-icon-sun {
-  display: none;
-}
-
-[data-webtui-theme='catppuccin-latte'] .theme-icon-moon {
+[data-theme-mode='auto'] .theme-icon-auto,
+[data-theme-mode='light'] .theme-icon-sun,
+[data-theme-mode='dark'] .theme-icon-moon {
   display: block;
 }
 

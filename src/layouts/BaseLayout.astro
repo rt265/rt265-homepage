@@ -15,7 +15,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-webtui-theme="catppuccin-mocha">
+<html lang="zh-CN" data-webtui-theme="catppuccin-mocha" data-theme-mode="auto">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,14 +37,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           mode = localStorage.getItem('theme');
         } catch {}
         if (mode !== 'light' && mode !== 'dark') {
-          mode = window.matchMedia('(prefers-color-scheme: light)').matches
-            ? 'light'
-            : 'dark';
+          mode = 'auto';
         }
-        document.documentElement.dataset.webtuiTheme = themes[mode];
+        const resolved =
+          mode === 'auto'
+            ? window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+            : mode;
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.webtuiTheme = themes[resolved];
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute('content', colors[mode]);
+          ?.setAttribute('content', colors[resolved]);
       })();
     </script>
     <meta name="text-scale" content="scale" />

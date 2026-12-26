@@ -40,7 +40,21 @@ const isCurrent = (href: string) =>
         </ul>
       </nav>
 
-      <button class="theme-toggle" type="button">
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="当前主题：跟随系统，点击切换到浅色"
+        title="当前主题：跟随系统，点击切换到浅色"
+      >
+        <svg
+          class="theme-icon theme-icon-auto"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="12" cy="12" r="8.5"></circle>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z"></path>
+        </svg>
         <svg
           class="theme-icon theme-icon-sun"
           viewBox="0 0 24 24"
@@ -64,36 +78,48 @@ const isCurrent = (href: string) =>
 </header>
 
 <script>
+  type ThemeMode = 'auto' | 'light' | 'dark';
+  type ResolvedMode = 'light' | 'dark';
+
   const THEMES = {
     dark: { webtui: 'catppuccin-mocha', color: '#11111b' },
     light: { webtui: 'catppuccin-latte', color: '#dce0e8' },
   } as const;
 
-  type ThemeMode = keyof typeof THEMES;
+  const NEXT_MODE: Record<ThemeMode, ThemeMode> = {
+    auto: 'light',
+    light: 'dark',
+    dark: 'auto',
+  };
 
-  const isThemeMode = (value: string | null): value is ThemeMode =>
-    value === 'light' || value === 'dark';
+  const THEME_LABELS: Record<ThemeMode, string> = {
+    auto: '当前主题：跟随系统，点击切换到浅色',
+    light: '当前主题：浅色，点击切换到深色',
+    dark: '当前主题：深色，点击切换到跟随系统',
+  };
 
-  const getStoredMode = (): ThemeMode | null => {
+  const getStoredMode = (): ResolvedMode | null => {
     try {
       const stored = localStorage.getItem('theme');
-      return isThemeMode(stored) ? stored : null;
+      return stored === 'light' || stored === 'dark' ? stored : null;
     } catch {
       return null;
     }
   };
 
-  const getSystemMode = (): ThemeMode =>
+  const getSystemMode = (): ResolvedMode =>
     window.matchMedia('(prefers-color-scheme: light)').matches
       ? 'light'
       : 'dark';
 
-  const getCurrentMode = (): ThemeMode => getStoredMode() ?? getSystemMode();
+  const getCurrentMode = (): ThemeMode => getStoredMode() ?? 'auto';
 
   const applyMode = (mode: ThemeMode) => {
-    const config = THEMES[mode];
-    const label = mode === 'dark' ? '切换到浅色模式' : '切换到深色模式';
+    const resolved = mode === 'auto' ? getSystemMode() : mode;
+    const config = THEMES[resolved];
+    const label = THEME_LABELS[mode];
 
+    document.documentElement.dataset.themeMode = mode;
     document.documentElement.dataset.webtuiTheme = config.webtui;
     document
       .querySelector('meta[name="theme-color"]')
@@ -111,10 +137,14 @@ const isCurrent = (href: string) =>
     document.querySelector<HTMLButtonElement>('.theme-toggle');
 
   themeToggle?.addEventListener('click', () => {
-    const nextMode: ThemeMode = getCurrentMode() === 'dark' ? 'light' : 'dark';
+    const nextMode = NEXT_MODE[getCurrentMode()];
 
     try {
-      localStorage.setItem('theme', nextMode);
+      if (nextMode === 'auto') {
+        localStorage.removeItem('theme');
+      } else {
+        localStorage.setItem('theme', nextMode);
+      }
     } catch {}
     applyMode(nextMode);
   });
@@ -122,8 +152,8 @@ const isCurrent = (href: string) =>
   window
     .matchMedia('(prefers-color-scheme: light)')
     .addEventListener('change', () => {
-      if (!getStoredMode()) {
-        applyMode(getSystemMode());
+      if (getCurrentMode() === 'auto') {
+        applyMode('auto');
       }
     });
 
