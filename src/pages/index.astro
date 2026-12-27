@@ -58,20 +58,6 @@ import { services, site } from '../data/site';
           </span>
         </h3>
         <span class="portal-desc">几个正在运行的小站点 OwO</span>
-        <span class="portal-tags">
-          {services.map((service) => (
-            <span
-              is-="badge"
-              variant-="background2"
-              cap-="round"
-              data-accent={service.accent}
-              class="portal-tag"
-            >
-              <span aria-hidden="true">#</span>
-              {service.tag}
-            </span>
-          ))}
-        </span>
         <span class="portal-go">
           打开 /services
           <span class="nf nf-arrow-right portal-arrow" aria-hidden="true" />
@@ -90,26 +76,6 @@ import { services, site } from '../data/site';
           </span>
         </h3>
         <span class="portal-desc">我是谁 UwU</span>
-        <span class="portal-tags">
-          <span
-            is-="badge"
-            variant-="background2"
-            cap-="round"
-            data-accent="green"
-            class="portal-tag"
-          >
-            <span aria-hidden="true">#</span>whoami
-          </span>
-          <span
-            is-="badge"
-            variant-="background2"
-            cap-="round"
-            data-accent="pink"
-            class="portal-tag"
-          >
-            <span aria-hidden="true">#</span>FZU ROIS
-          </span>
-        </span>
         <span class="portal-go">
           打开 /about
           <span class="nf nf-arrow-right portal-arrow" aria-hidden="true" />
