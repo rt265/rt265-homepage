@@ -45,6 +45,12 @@ export interface Skill {
   detail: string;
 }
 
+export interface Device {
+  icon: string;
+  name: string;
+  model: string;
+}
+
 export const site: Site = {
   name: 'Watermelonabc',
   handle: 'rt265',
@@ -131,5 +137,19 @@ export const skills: Skill[] = [
     detail: 'CTF 竞赛与二进制逆向',
   },
   { icon: 'mobile', name: '当前方向', detail: '移动安全' },
-  { icon: 'code', name: '前端与工具', detail: '现代前端技术、Astro' },
+];
+
+export const devices: Device[] = [
+  { icon: 'laptop', name: '笔记本电脑', model: 'HP OMEN 16 2025 AMD' },
+  { icon: 'mobile', name: '手机', model: 'RealMe Neo7 Turbo' },
+  { icon: 'mobile', name: '手机', model: 'iPhone 13 Pro Max' },
+  { icon: 'mobile', name: '手机', model: 'HUAWEI Mate 40 Pro' },
+  { icon: 'mobile', name: '手机', model: 'Google Pixel 2' },
+  {
+    icon: 'tablet',
+    name: '平板电脑',
+    model: 'Lenovo Xiaoxin Pad Pro 12.7 2025',
+  },
+  { icon: 'earbuds', name: 'TWS', model: 'HUAWEI FreeBuds Pro 3' },
+  { icon: 'watch', name: '手表', model: 'HUAWEI Watch 4 Pro' },
 ];

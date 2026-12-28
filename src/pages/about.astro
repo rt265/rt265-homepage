@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import ProfileCard from '../components/ProfileCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contacts, skills } from '../data/site';
+import { contacts, devices, skills } from '../data/site';
 
 const pgpKeyFile = 'public_key_58A879.asc';
 const pgpKey = readFileSync(
@@ -115,6 +115,44 @@ const pgpKey = readFileSync(
             cap-="square"
             class="panel-tab"
           >
+            <span class="nf nf-laptop" aria-hidden="true" />
+            devices.txt
+          </span>
+          <span
+            is-="badge"
+            variant-="background1"
+            class="panel-meta"
+            aria-hidden="true"
+          >
+            03
+          </span>
+        </div>
+        <div class="panel-body">
+          <h2 class="panel-title">设备</h2>
+          <ul class="skill-grid plain-list">
+            {devices.map((device) => (
+              <li class="skill-item">
+                <span class="skill-icon" aria-hidden="true">
+                  <span class={`nf nf-${device.icon}`} />
+                </span>
+                <div>
+                  <h3 class="skill-name">{device.name}</h3>
+                  <p class="skill-detail">{device.model}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+
+      <article class="tui-panel" box-="square" shear-="top">
+        <div class="panel-bar">
+          <span
+            is-="badge"
+            variant-="background1"
+            cap-="square"
+            class="panel-tab"
+          >
             <span class="nf nf-trophy" aria-hidden="true" />
             milestones.log
           </span>
@@ -124,7 +162,7 @@ const pgpKey = readFileSync(
             class="panel-meta"
             aria-hidden="true"
           >
-            03
+            04
           </span>
         </div>
         <div class="panel-body">
@@ -184,7 +222,7 @@ const pgpKey = readFileSync(
             class="panel-meta"
             aria-hidden="true"
           >
-            04
+            05
           </span>
         </div>
         <div class="panel-body">

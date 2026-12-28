@@ -202,6 +202,22 @@ main:focus {
   content: '\f10b';
 }
 
+.nf-laptop::before {
+  content: '\f109';
+}
+
+.nf-tablet::before {
+  content: '\f10a';
+}
+
+.nf-earbuds::before {
+  content: '\f184f';
+}
+
+.nf-watch::before {
+  content: '\f0589';
+}
+
 .nf-code::before {
   content: '\f121';
 }
