@@ -5,7 +5,8 @@
 - ⚡ 基于 Astro 的现代前端体验和超快加载速度
 - 🚀 基于 Swup 的多页面过渡，提供丝滑的浏览体验
 - </> 基于 WebTUI 的 CSS 样式设计，将 TUI 之美带到浏览器
-- ☀️/🌙 支持自动/亮色/暗色三种模式，使用 Catppuccin 配色，呵护眼睛
+- 🐱 使用 Catppuccin 配色，柔和舒缓
+- ☀️/🌙 支持自动/亮色/暗色三种模式，呵护眼睛
 - 📱 良好的响应式设计，适配桌面端、平板和移动设备
 
 ![Lighthouse Score](asset/Lighthouse_2026-12-26.webp)
@@ -16,7 +17,7 @@ Yeppppp!
 
 - 欢迎页 (`/`)：站点入口与个人概览
 - 我的服务页 (`/services/`)：部署和维护的服务列表
-- 关于页 (`/about/`)：个人信息、技能、经历与联系方式
+- 关于页 (`/about/`)：个人信息、设备、技能、经历与联系方式
 - 404 页 (`/404`)：未找到页面时的提示与返回入口
 
 ## 技术栈
@@ -49,6 +50,14 @@ bun run preview
 `bun run format` 与 `bun run lint:fix` 可以直接应用格式化和可自动修复的 lint 建议。
 
 站点文案、导航、服务列表与联系方式集中在 `src/data/site.ts`，全局样式位于 `src/styles/global.css`。
+
+## Credits
+
+[IroncladDev](https://github.com/IroncladDev) 的 [WebTUI](https://webtui.ironclad.sh/) 为本项目的视觉体验建立了良好基础。
+
+[Catppuccin](https://catppuccin.com/) 是我最经常使用的配色！
+
+“关于”页的“设备”部分灵感来自 [OrangeMint 的博客](https://www.orange-mint.com/about-me)
 
 ## License
 
